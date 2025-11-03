@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Evaluator</title>
+
+
+  <style>
+    /* ===== Reset & Base ===== */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #eef2f3, #8e9eab);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+
+    /* ===== Card Layout ===== */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 900px;
+      padding: 24px 32px;
+      animation: fadeIn 0.8s ease-in-out;
+    }    
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    h2 {
+      margin-top: 30px;
+      color: #1a1a1a;
+      border-left: 4px solid #3b82f6;
+      padding-left: 8px;
+    }
+
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      padding: 10px;
+      font-family: "Courier New", monospace;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+
+    textarea:focus {
+      border-color: #3b82f6;
+    }
+
+
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+
+    input[type="email"]:focus {
+      border-color: #3b82f6;
+    }
+
+
+    button {
+      display: inline-block;
+      background: #3b82f6;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 10px;
+    }
+
+
+    button:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+
+    .feedback {
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      border-left: 5px solid #3b82f6;
+      white-space: pre-wrap;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+
+    .section {
+      margin-top: 20px;
+    }
+
+
+    .eval-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+
+    .eval-item summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+
+    .small {
+      color: #555;
+      font-size: 0.9em;
+      margin-bottom: 4px;
+    }
+
+
+    #feedback {
+      transition: opacity 0.3s;
+    }
+
+
+    footer {
+      text-align: center;
+      font-size: 0.8em;
+      color: #555;
+      margin-top: 20px;
+    }
+   
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💼 AI Resume Evaluator</h1>  
+    <p style="text-align:center; color:#555;">Get instant, AI-powered insights to improve your resume</p>
+
+
+    <div class="section">
+      <label for="email"><strong>Email (optional):</strong></label><br />
+      <input id="email" type="email" placeholder="you@example.com" />
+    </div>
+
+
+    <div class="section">
+      <label for="resume"><strong>Paste your resume text:</strong></label>
+      <textarea id="resume" placeholder="Paste resume text here..."></textarea>
+      <button id="evaluateBtn">✨ Evaluate Resume</button>
+    </div>
+    <div id="loadingSpinner" style="display:none; text-align:center; margin-top:10px;">
+  <div class="spinner"></div>
+  <p style="font-size:14px; color:#666;">Analyzing your resume...</p>
+</div>
+
+
+
+
+    <div class="section">
+      <h2>AI Feedback</h2>
+      <div id="feedback" class="feedback">No feedback yet. Paste a resume and click “Evaluate.”</div>
+    </div>
+
+
+    <div class="section">
+      <h2>Past Evaluations</h2>
+      <div id="history">Loading...</div>
+    </div>
+
+
+    <footer>Powered by Gemini AI • Built with ❤️</footer>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
